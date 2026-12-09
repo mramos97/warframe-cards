@@ -24,7 +24,8 @@ function mod(x,y,m){
 if(!m){out+=`<path transform="translate(${x},${y})" d="M12 8H114L124 18V76L114 86H12L2 76V18Z" style="fill:none;stroke:var(--border-stronger);stroke-dasharray:4 4"/>`;return}
 const[st,cost,pol,n,forma]=m;
 out+=`<g transform="translate(${x},${y})"><path d="M12 8H114L124 18V76L114 86H12L2 76V18Z" style="fill:var(--surface-2);stroke:var(--border-stronger)"/>${[49,63,77].map(q=>`<path d="M${q} 2l6 6-6 6-6-6Z" style="fill:${forma?'var(--fill-warning)':'var(--border-stronger)'}"/>`).join('')}<path d="M14 81H112" stroke="url(#wf${st})" style="stroke-width:3;fill:none"/></g>`;
-txt(x+(P[pol]?98:108),y+28,cost,"var(--text-secondary)",12);
+txt(x+(pol?98:108),y+28,cost,"var(--text-secondary)",12);
+if(pol==='?')txt(x+112,y+28,'?',"var(--text-secondary)",12);
 if(P[pol])out+=`<path transform="translate(${x+104},${y+17}) scale(.14)" d="${P[pol]}" fill-rule="evenodd" style="fill:var(--text-secondary)"/>`;
 name(x+63,y,n,C[st][1]);
 }
